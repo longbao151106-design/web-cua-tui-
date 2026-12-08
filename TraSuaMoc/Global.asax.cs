@@ -1,3 +1,4 @@
+using System.Configuration;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
@@ -11,7 +12,10 @@ namespace TraSuaMoc
         protected void Application_Start()
         {
             MvcHandler.DisableMvcResponseHeader = true;
-            Database.SetInitializer(new TeaInitializer());
+            if (string.Equals(ConfigurationManager.AppSettings["DatabaseProvisionedBySql"], "true", System.StringComparison.OrdinalIgnoreCase))
+                Database.SetInitializer<TeaContext>(null);
+            else
+                Database.SetInitializer(new TeaInitializer());
             GlobalFilters.Filters.Add(new HandleErrorAttribute());
             RouteTable.Routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
             RouteTable.Routes.MapRoute("Default", "{controller}/{action}/{id}", new { controller = "Home", action = "Index", id = UrlParameter.Optional });

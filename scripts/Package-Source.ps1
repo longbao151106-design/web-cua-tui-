@@ -11,7 +11,7 @@ $archive = [IO.Compression.ZipFile]::Open($archivePath, [IO.Compression.ZipArchi
 try {
     $files = @()
     foreach ($file in @('TraSuaMoc.sln','README.md','.gitignore')) { $files += Get-Item -LiteralPath (Join-Path $solutionRoot $file) }
-    foreach ($folder in @('TraSuaMoc','scripts','docs','tests')) {
+    foreach ($folder in @('TraSuaMoc','database','scripts','docs','tests')) {
         $files += Get-ChildItem -LiteralPath (Join-Path $solutionRoot $folder) -File -Recurse | Where-Object { $_.FullName -notmatch '\\(bin|obj|\.vs|__pycache__)\\' -and $_.Extension -notin @('.user','.suo','.log','.pyc') }
     }
     foreach ($file in $files) {

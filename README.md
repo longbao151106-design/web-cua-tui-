@@ -5,10 +5,10 @@ Website bán trà sữa cho môn Lập trình Web. Dự án **ASP.NET Web Applic
 ## Mở bằng Visual Studio
 
 1. Dùng Visual Studio 2022 hoặc 2019 có workload **ASP.NET and web development** và **.NET Framework 4.8 targeting pack**.
-2. Cài hoặc sử dụng SQL Server Express có sẵn. Kết nối mặc định là `.\SQLEXPRESS`, Windows Authentication.
-3. Mở `TraSuaMoc.sln`. Cho phép Visual Studio khôi phục NuGet; nếu cần, nhấn phải solution → **Restore NuGet Packages**.
-4. Chọn `TraSuaMoc` làm **Startup Project**, Build Solution, rồi chạy bằng **IIS Express** (F5 hoặc Ctrl+F5).
-5. Lần truy cập đầu tiên, Entity Framework tạo database `TraSuaMoc`, 5 bảng nghiệp vụ, 3 danh mục, 6 sản phẩm và tài khoản trải nghiệm. Có thể mất vài giây.
+2. Mở SQL Server Management Studio (SSMS) và kết nối SQL Server Express trên máy bằng Windows Authentication. Instance mặc định trong dự án là `.\SQLEXPRESS`.
+3. Với lần cài mới, mở và chạy toàn bộ [`database/2400003600.sql`](database/2400003600.sql) (F5 trong SSMS). File tạo database `2400003600`, 5 bảng nghiệp vụ, 3 danh mục, 6 sản phẩm và tài khoản demo. Tài khoản chạy file cần quyền tạo database và bảng; file từ chối ghi đè nếu database đã có bảng.
+4. Mở `TraSuaMoc.sln` và khôi phục NuGet nếu Visual Studio yêu cầu (**Restore NuGet Packages**).
+5. Chọn `TraSuaMoc` làm **Startup Project**, Build Solution, rồi chạy bằng **IIS Express** (F5 hoặc Ctrl+F5).
 
 Không cần tải kho tài liệu giảng viên về máy để chạy dự án. NuGet chỉ khôi phục các thư viện ứng dụng cần dùng.
 
@@ -25,11 +25,13 @@ Sửa duy nhất chuỗi kết nối `TeaContext` trong `TraSuaMoc/Web.config`:
 
 ```xml
 <add name="TeaContext"
-     connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=TraSuaMoc;Integrated Security=True;MultipleActiveResultSets=True;TrustServerCertificate=True"
+     connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=2400003600;Integrated Security=True;MultipleActiveResultSets=True;TrustServerCertificate=True"
      providerName="System.Data.SqlClient" />
 ```
 
-Nếu máy dùng LocalDB, thay `Data Source=.\SQLEXPRESS` bằng `Data Source=(LocalDB)\MSSQLLocalDB`. Tài khoản chạy ứng dụng cần có quyền tạo database ở lần khởi tạo đầu. Ứng dụng dùng `CreateDatabaseIfNotExists`, **không tự xóa hoặc tạo lại database đã có**. Khi thay đổi model sau này, dùng EF migrations hoặc cập nhật schema có kiểm soát.
+Nếu dùng SQL Server instance khác, chạy file SQL trên đúng instance đó rồi đổi `Data Source` cho khớp. Ví dụ: máy dùng LocalDB thì dùng `(LocalDB)\MSSQLLocalDB`. Không đổi tên database nộp bài.
+
+Mặc định `DatabaseProvisionedBySql=true`: ứng dụng dùng database đã tạo bằng file SQL, không tự tạo lại. Đừng chạy file này trên hosting; bản đang triển khai dùng cấu hình và database riêng. Với một database sạch trong môi trường phát triển, có thể đặt tùy chọn thành `false` để dùng cơ chế EF tự khởi tạo như bản cũ (không cần chạy file SQL cho cách đó).
 
 ## Chức năng theo đề
 
@@ -43,7 +45,7 @@ Nếu máy dùng LocalDB, thay `Data Source=.\SQLEXPRESS` bằng `Data Source=(L
 | ASP.NET Web Application (.NET Framework) | Solution `.sln`, project MVC trên .NET Framework 4.8 |
 | Entity Framework | `Data/TeaContext.cs`, `Data/TeaInitializer.cs`, các controller |
 | LINQ | Tìm kiếm, lọc sản phẩm, tính tổng, truy vấn hóa đơn |
-| SQL Server | Database `TraSuaMoc`, provider `System.Data.SqlClient` |
+| SQL Server | Database `2400003600`, provider `System.Data.SqlClient` |
 | ADO.NET | `Services/OrderStatisticsService.cs`: `SqlConnection`, `SqlCommand`, tham số `@CustomerId`, tổng đã thanh toán trên trang đơn hàng |
 
 Trang chủ được bổ sung để giới thiệu thương hiệu. Có tìm kiếm, lọc danh mục, lịch sử hóa đơn, nút in hóa đơn, giao diện responsive và hỗ trợ giảm chuyển động. Không có trang quản trị hoặc đăng ký vì đề chưa yêu cầu.
@@ -73,6 +75,7 @@ TraSuaMoc/
   Content/            CSS, biểu tượng SVG và ảnh chụp sản phẩm local
   Scripts/            Điều chỉnh số lượng, hiện mật khẩu và in hóa đơn
   Web.config          SQL Server, Forms Authentication, UTF-8
+database/             File SQL tạo database và dữ liệu mẫu
 scripts/              Chạy local và xuất gói triển khai
 tests/                Kiểm thử tích hợp HTTP bằng Python chuẩn
 docs/                 Ghi chú bàn giao hosting
@@ -82,7 +85,7 @@ Tiền dùng `decimal(18,2)`. Giá được lấy lại từ database khi thanh 
 
 ## Chạy và kiểm tra ngoài IDE
 
-Máy có .NET SDK có thể biên dịch classic project bằng:
+Sau khi chạy file SQL theo hướng dẫn trên, máy có .NET SDK có thể biên dịch classic project bằng:
 
 ```powershell
 dotnet restore TraSuaMoc.sln
