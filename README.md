@@ -2,15 +2,17 @@
 
 Website bán trà sữa cho môn Lập trình Web. Dự án **ASP.NET Web Application trên .NET Framework 4.8, ASP.NET MVC 5, Entity Framework 6 và SQL Server**. Không sử dụng ASP.NET Core.
 
-## Mở bằng Visual Studio
+## Chạy nhanh trên máy chấm
 
-1. Dùng Visual Studio 2022 hoặc 2019 có workload **ASP.NET and web development** và **.NET Framework 4.8 targeting pack**.
-2. Mở SQL Server Management Studio (SSMS) và kết nối SQL Server Express trên máy bằng Windows Authentication. Instance mặc định trong dự án là `.\SQLEXPRESS`.
-3. Với lần cài mới, mở và chạy toàn bộ [`database/2400003600.sql`](database/2400003600.sql) (F5 trong SSMS). File tạo database `2400003600`, 5 bảng nghiệp vụ, 3 danh mục, 6 sản phẩm và tài khoản demo. Tài khoản chạy file cần quyền tạo database và bảng; file từ chối ghi đè nếu database đã có bảng.
-4. Mở `TraSuaMoc.sln` và khôi phục NuGet nếu Visual Studio yêu cầu (**Restore NuGet Packages**).
-5. Chọn `TraSuaMoc` làm **Startup Project**, Build Solution, rồi chạy bằng **IIS Express** (F5 hoặc Ctrl+F5).
+**Chuẩn bị** — Visual Studio 2019 hoặc 2022 với **ASP.NET and web development** và **.NET Framework 4.8 Targeting Pack**, SQL Server cục bộ và SQL Server Management Studio (SSMS).
 
-Không cần tải kho tài liệu giảng viên về máy để chạy dự án. NuGet chỉ khôi phục các thư viện ứng dụng cần dùng.
+1. **Tải và giải nén** toàn bộ source. Giữ thư mục `database` cùng cấp với `TraSuaMoc.sln`.
+2. **Dựng dữ liệu lần đầu.** Trong SSMS, kết nối `.\SQLEXPRESS` bằng Windows Authentication. Mở [database/2400003600.sql](database/2400003600.sql) và bấm **F5** để chạy toàn bộ file. Tài khoản cần quyền tạo database và bảng. Script tạo database `2400003600` với 5 bảng nghiệp vụ, 3 danh mục, 6 món và tài khoản thử. Nếu đã cài thành công, bỏ qua bước tạo lại. Script sẽ dừng khi database đã có bảng.
+3. **Kiểm tra tên SQL Server.** Nếu SSMS dùng tên khác, chẳng hạn `localhost`, mở [TraSuaMoc/Web.config](TraSuaMoc/Web.config) và đổi `Data Source` trong `TeaContext` thành đúng tên đã dùng ở bước 2. Giữ `Initial Catalog=2400003600`.
+4. **Chạy website.** Mở [TraSuaMoc.sln](TraSuaMoc.sln) bằng Visual Studio. Chọn **Restore NuGet Packages** nếu cần, đặt **TraSuaMoc** làm **Startup Project**, chọn **Build Solution**, rồi chọn **IIS Express** và nhấn **Ctrl+F5**.
+5. **Thử đặt hàng.** Mở **Thực đơn** và kiểm tra có 6 món. Dùng tài khoản bên dưới để đăng nhập. Thêm 2 ly trà sữa ô long và 1 ly matcha sữa tươi, mở giỏ rồi thanh toán mô phỏng. Hóa đơn dự kiến có 2 dòng hàng, tổng **127.000 đ**.
+
+Nếu web báo lỗi kết nối, chạy `SELECT COUNT(*) FROM [2400003600].dbo.Products;` trong SSMS trên cùng instance. Bản cài mới trả về `6`. Nếu truy vấn thành công, kiểm tra lại bước 3 và quyền truy cập của tài khoản Windows chạy Visual Studio.
 
 ### Tài khoản trải nghiệm
 
