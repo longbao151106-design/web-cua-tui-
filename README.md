@@ -2,7 +2,7 @@
 
 Website bán trà sữa cho môn Lập trình Web. Dự án **ASP.NET Web Application trên .NET Framework 4.8, ASP.NET MVC 5, Entity Framework 6 và SQL Server**. Không sử dụng ASP.NET Core.
 
-## Chạy nhanh trên máy chấm
+## Hướng dẫn
 
 **Chuẩn bị** — Visual Studio 2019 hoặc 2022 với **ASP.NET and web development** và **.NET Framework 4.8 Targeting Pack**, SQL Server cục bộ và SQL Server Management Studio (SSMS).
 
