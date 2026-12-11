@@ -40,6 +40,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <EmbeddedResource Include="..\database\2400003600.sql" LogicalName="TraSuaMoc.Database.Setup.sql" />
     <Content Include="**\*.cshtml;**\*.config;**\*.asax;Content\**\*;Scripts\**\*" Exclude="bin\**;obj\**" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

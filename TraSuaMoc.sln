@@ -10,9 +10,9 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
-		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Debug|Any CPU.Build.0 = Debug|AnyCPU
-		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Release|Any CPU.ActiveCfg = Release|AnyCPU
-		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Release|Any CPU.Build.0 = Release|AnyCPU
+		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0DA7FA1-EB7D-4E90-940A-A6ABF1BC8A80}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

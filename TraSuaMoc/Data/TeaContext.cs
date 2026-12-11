@@ -1,3 +1,4 @@
+using System.Configuration;
 using System.Data.Entity;
 using TraSuaMoc.Models;
 
@@ -5,7 +6,18 @@ namespace TraSuaMoc.Data
 {
     public class TeaContext : DbContext
     {
-        public TeaContext() : base("name=TeaContext") { }
+        private const string NamedConnection = "name=TeaContext";
+
+        public TeaContext() : this(LocalTeaDatabase.GetConnectionString()) { }
+
+        private TeaContext(string connection) : base(connection)
+        {
+            SqlConnectionString = connection == NamedConnection
+                ? ConfigurationManager.ConnectionStrings["TeaContext"].ConnectionString
+                : connection;
+        }
+
+        internal string SqlConnectionString { get; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Customer> Customers { get; set; }

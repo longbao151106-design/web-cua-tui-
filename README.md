@@ -4,36 +4,18 @@ Website bán trà sữa cho môn Lập trình Web. Dự án **ASP.NET Web Applic
 
 ## Hướng dẫn
 
-**Chuẩn bị** — Visual Studio 2019 hoặc 2022 với **ASP.NET and web development** và **.NET Framework 4.8 Targeting Pack**, SQL Server cục bộ và SQL Server Management Studio (SSMS).
+1. Giải nén toàn bộ source. Giữ thư mục `database` cạnh `TraSuaMoc.sln`. Máy cần Visual Studio có **ASP.NET and web development**, IIS Express, bộ phát triển **.NET Framework 4.8** và SQL Server cục bộ.
+2. Mở `TraSuaMoc.sln`, khôi phục NuGet nếu được hỏi, rồi chọn **Debug → Start Without Debugging**. Địa chỉ mặc định là http://localhost:5186/.
+3. Khi chạy bằng IIS Express, web tìm database `2400003600` trên SQL Express, LocalDB hoặc SQL Server mặc định. Nếu chưa có dữ liệu, web dựng database bằng script đi kèm trong phạm vi quyền của tài khoản Windows. Bản cài mới có 3 danh mục, 6 món và tài khoản demo.
 
-1. **Tải và giải nén** toàn bộ source. Giữ thư mục `database` cùng cấp với `TraSuaMoc.sln`.
-2. **Dựng dữ liệu lần đầu.** Trong SSMS, kết nối `.\SQLEXPRESS` bằng Windows Authentication. Mở [database/2400003600.sql](database/2400003600.sql) và bấm **F5** để chạy toàn bộ file. Tài khoản cần quyền tạo database và bảng. Script tạo database `2400003600` với 5 bảng nghiệp vụ, 3 danh mục, 6 món và tài khoản thử. Nếu đã cài thành công, bỏ qua bước tạo lại. Script sẽ dừng khi database đã có bảng.
-3. **Kiểm tra tên SQL Server.** Nếu SSMS dùng tên khác, chẳng hạn `localhost`, mở [TraSuaMoc/Web.config](TraSuaMoc/Web.config) và đổi `Data Source` trong `TeaContext` thành đúng tên đã dùng ở bước 2. Giữ `Initial Catalog=2400003600`.
-4. **Chạy website.** Mở [TraSuaMoc.sln](TraSuaMoc.sln) bằng Visual Studio. Chọn **Restore NuGet Packages** nếu cần, đặt **TraSuaMoc** làm **Startup Project**, chọn **Build Solution**, rồi chọn **IIS Express** và nhấn **Ctrl+F5**.
-5. **Thử đặt hàng.** Mở **Thực đơn** và kiểm tra có 6 món. Dùng tài khoản bên dưới để đăng nhập. Thêm 2 ly trà sữa ô long và 1 ly matcha sữa tươi, mở giỏ rồi thanh toán mô phỏng. Hóa đơn dự kiến có 2 dòng hàng, tổng **127.000 đ**.
+### Khi cần tạo database bằng SSMS
 
-Nếu web báo lỗi kết nối, chạy `SELECT COUNT(*) FROM [2400003600].dbo.Products;` trong SSMS trên cùng instance. Bản cài mới trả về `6`. Nếu truy vấn thành công, kiểm tra lại bước 3 và quyền truy cập của tài khoản Windows chạy Visual Studio.
+Kết nối SQL Server cục bộ bằng Windows Authentication rồi chạy toàn bộ [database/2400003600.sql](database/2400003600.sql). Tài khoản cần quyền tạo database và các bảng. Nếu dùng instance khác ngoài các tên mặc định, đặt `AutoConfigureLocalDatabase=false` và chỉnh `Data Source` trong kết nối `TeaContext` tại `TraSuaMoc/Web.config`. Giữ tên database `2400003600`. Hosting dùng cấu hình riêng.
 
 ### Tài khoản trải nghiệm
 
 - Email: `demo@trasuamoc.vn`
 - Mật khẩu: `TraSua@123`
-
-Đây là tài khoản mẫu dùng chung để kiểm tra chức năng, không dùng lưu thông tin cá nhân. Trước khi triển khai công khai, thay tài khoản mẫu và thông tin cấu hình theo môi trường thực tế.
-
-### Nếu SQL Server có tên khác
-
-Sửa duy nhất chuỗi kết nối `TeaContext` trong `TraSuaMoc/Web.config`:
-
-```xml
-<add name="TeaContext"
-     connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=2400003600;Integrated Security=True;MultipleActiveResultSets=True;TrustServerCertificate=True"
-     providerName="System.Data.SqlClient" />
-```
-
-Nếu dùng SQL Server instance khác, chạy file SQL trên đúng instance đó rồi đổi `Data Source` cho khớp. Ví dụ: máy dùng LocalDB thì dùng `(LocalDB)\MSSQLLocalDB`. Không đổi tên database nộp bài.
-
-Mặc định `DatabaseProvisionedBySql=true`: ứng dụng dùng database đã tạo bằng file SQL, không tự tạo lại. Đừng chạy file này trên hosting; bản đang triển khai dùng cấu hình và database riêng. Với một database sạch trong môi trường phát triển, có thể đặt tùy chọn thành `false` để dùng cơ chế EF tự khởi tạo như bản cũ (không cần chạy file SQL cho cách đó).
 
 ## Chức năng theo đề
 
@@ -87,7 +69,7 @@ Tiền dùng `decimal(18,2)`. Giá được lấy lại từ database khi thanh 
 
 ## Chạy và kiểm tra ngoài IDE
 
-Sau khi chạy file SQL theo hướng dẫn trên, máy có .NET SDK có thể biên dịch classic project bằng:
+Máy có .NET SDK có thể biên dịch classic project bằng:
 
 ```powershell
 dotnet restore TraSuaMoc.sln
