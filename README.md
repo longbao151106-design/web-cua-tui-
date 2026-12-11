@@ -2,15 +2,13 @@
 
 Website bán trà sữa cho môn Lập trình Web. Dự án **ASP.NET Web Application trên .NET Framework 4.8, ASP.NET MVC 5, Entity Framework 6 và SQL Server**. Không sử dụng ASP.NET Core.
 
-## Hướng dẫn
+## Chạy trên máy chấm
 
-1. Giải nén toàn bộ source. Giữ thư mục `database` cạnh `TraSuaMoc.sln`. Máy cần Visual Studio có **ASP.NET and web development**, IIS Express, bộ phát triển **.NET Framework 4.8** và SQL Server cục bộ.
-2. Mở `TraSuaMoc.sln`, khôi phục NuGet nếu được hỏi, rồi chọn **Debug → Start Without Debugging**. Địa chỉ mặc định là http://localhost:5186/.
-3. Khi chạy bằng IIS Express, web tìm database `2400003600` trên SQL Express, LocalDB hoặc SQL Server mặc định. Nếu chưa có dữ liệu, web dựng database bằng script đi kèm trong phạm vi quyền của tài khoản Windows. Bản cài mới có 3 danh mục, 6 món và tài khoản demo.
+1. Giải nén toàn bộ ZIP. Dùng Visual Studio có workload ASP.NET and web development, IIS Express và bộ phát triển .NET Framework 4.8.
+2. Trong SSMS, kết nối **localhost** bằng **Windows Authentication**. Mở và chạy toàn bộ tệp [database/2400003600.sql](database/2400003600.sql). Tài khoản Windows cần có quyền tạo database.
+3. Mở **TraSuaMoc.sln**, khôi phục NuGet nếu được hỏi, chọn **IIS Express** và bấm **Start Without Debugging (Ctrl+F5)**. Địa chỉ mặc định là http://localhost:5186/.
 
-### Khi cần tạo database bằng SSMS
-
-Kết nối SQL Server cục bộ bằng Windows Authentication rồi chạy toàn bộ [database/2400003600.sql](database/2400003600.sql). Tài khoản cần quyền tạo database và các bảng. Nếu dùng instance khác ngoài các tên mặc định, đặt `AutoConfigureLocalDatabase=false` và chỉnh `Data Source` trong kết nối `TeaContext` tại `TraSuaMoc/Web.config`. Giữ tên database `2400003600`. Hosting dùng cấu hình riêng.
+Ứng dụng đã cấu hình sẵn SQL Server mặc định tại **localhost**, dùng Windows Authentication. Sau khi chạy script, Visual Studio dùng tài khoản Windows hiện tại để đọc và ghi dữ liệu.
 
 ### Tài khoản trải nghiệm
 
