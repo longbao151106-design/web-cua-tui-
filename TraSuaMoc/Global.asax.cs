@@ -21,7 +21,7 @@ namespace TraSuaMoc
             Response.ContentType = "text/plain; charset=utf-8";
             Response.Write("Mộc Trà Sữa chưa mở được cơ sở dữ liệu 2400003600. " +
                 "Kiểm tra SQL Server Express hoặc LocalDB đang chạy và tài khoản Windows có quyền sử dụng database. " +
-                "Xem mục Chạy trên máy chấm trong README.md để cài database bằng SSMS.");
+                "Mở tệp database/2400003600.sql trong SSMS và chạy để cài đặt cơ sở dữ liệu.");
         }
 
         protected void Application_Start()
